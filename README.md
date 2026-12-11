@@ -1,7 +1,11 @@
-# NotasSimples Mobile
+# Notas Simples 3.0 — versão web
 
-A única versão publicada do aplicativo mobile está em `/restrito/`. A página principal encaminha para ela e não oferece login nem acesso ao OneDrive.
+Versão para iPhone e tablet, publicada em `/restrito/`. A página principal só encaminha para ela.
 
-A autenticação da conta Microsoft pessoal solicita somente `Files.ReadWrite.AppFolder`. O aplicativo usa `Dados/Historico` e `Dados/Textos` na pasta `Apps/Notas Simples Restrito` do OneDrive; não cria a pasta `Dados` automaticamente. O redirect SPA cadastrado no Microsoft Entra ID continua em `https://raphaelrezenderadio.github.io/notas-simples/restrito/`.
+- Login Microsoft pessoal com PKCE, pedindo somente `Files.ReadWrite.AppFolder`: o app enxerga apenas a pasta `Apps/Notas Simples Restrito` do OneDrive.
+- Todo o conteúdo é cifrado no aparelho (AES-256-CBC + HMAC-SHA256, chave derivada da senha mestra com PBKDF2-SHA256 de 600.000 iterações). O formato é o mesmo do programa Windows e está descrito em `FORMATO-3.0.md`.
+- No aparelho, as notas ficam cifradas no IndexedDB; a chave é guardada como `CryptoKey` não exportável.
+- A versão web não cria o cofre: ele é criado pelo programa Windows na primeira instalação.
+- Política de segurança de conteúdo (CSP) restrita: scripts só do próprio site; conexões só com o login Microsoft, o Graph e os servidores de download do OneDrive.
 
-O programa Windows 2.2 e seus dados não são publicados neste repositório. O modo de teste da antiga versão mobile foi retirado. Para evitar perda de rascunhos que ainda não tenham sido sincronizados, chaves antigas de armazenamento local são preservadas, mas não são usadas pelo app final. A página principal elimina as credenciais de sessão do aplicativo antigo quando é aberta.
+O código do programa Windows não é publicado neste repositório.
