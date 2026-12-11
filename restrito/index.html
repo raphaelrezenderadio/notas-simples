@@ -1,1 +1,70 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#232323"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=24"><title>NotasSimples</title></head><body><header><button id="back" aria-label="Lista de notas">☰</button><strong>NotasSimples</strong><button id="new" aria-label="Nova nota">＋</button><button id="sync" aria-label="Sincronizar">↻</button><button id="menu" aria-label="Configurações">⋯</button></header><main><aside id="list"><input id="search" placeholder="Pesquisar notas" aria-label="Pesquisar notas"><div id="notes"></div></aside><section id="editor"><div id="noteBar"><div id="title">Selecione uma nota</div><button id="checklistItem" type="button" aria-label="Inserir ou retirar item do checklist" title="Inserir ou retirar item do checklist" hidden>☐</button><button id="checklistMode" type="button" aria-pressed="false" hidden>Marcar itens</button><button id="delete" type="button" aria-label="Apagar nota" title="Mover para a Lixeira" hidden>🗑</button></div><textarea id="text" aria-label="Texto da nota" placeholder="Escreva sua nota…" disabled></textarea><div id="checklistView" aria-label="Checklist da nota" hidden></div><footer id="status" role="status">Entre com Microsoft para sincronizar</footer></section></main><dialog id="settings"><h2>NotasSimples</h2><p id="account" role="status"></p><p>Acesso limitado à pasta do aplicativo no OneDrive. Os rascunhos ficam salvos neste dispositivo até a sincronização.</p><button id="login">Entrar com Microsoft</button><button id="logout">Sair da Microsoft</button><button id="trashButton">Lixeira</button><button id="close">Fechar</button></dialog><dialog id="trash"><h2>Lixeira</h2><div id="trashList"></div><button id="closeTrash">Fechar</button></dialog><script type="module" src="app.js?v=24"></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1b1b1b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://login.microsoftonline.com https://graph.microsoft.com https://*.1drv.com https://*.livefilestore.com https://*.live.com https://*.onedrive.com https://*.svc.ms https://*.sharepoint.com; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=30">
+<title>Notas Simples</title>
+</head>
+<body>
+<div id="screenStart" class="screen center" hidden>
+ <div class="card">
+  <div class="lockicon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  <h1 id="startTitle">Notas Simples</h1>
+  <p id="startText" class="muted"></p>
+  <form id="unlockForm" hidden>
+   <label for="secret">Senha mestra ou chave de recuperação</label>
+   <input id="secret" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false">
+   <button id="unlockBtn" class="primary" type="submit">Desbloquear</button>
+  </form>
+  <button id="loginBtn" class="primary" type="button" hidden>Entrar com Microsoft</button>
+  <p id="startError" class="error" role="alert"></p>
+ </div>
+</div>
+
+<div id="app" class="screen" hidden>
+ <aside id="listPane">
+  <header class="listhead">
+   <h1>Notas</h1>
+   <span id="syncChip" class="chip" role="status"><span class="dot"></span><span id="syncText">…</span></span>
+   <button id="menuBtn" class="icon" type="button" aria-label="Configurações"><svg viewBox="0 0 24 24" class="fill"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
+  </header>
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg><input id="search" type="search" placeholder="Buscar" aria-label="Buscar notas" autocomplete="off"></label>
+  <div id="noteList"></div>
+  <footer class="listfoot"><span id="countText" class="muted"></span><button id="newBtn" class="fab" type="button" aria-label="Nova nota"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></footer>
+ </aside>
+ <section id="notePane">
+  <header class="notehead">
+   <button id="backBtn" class="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Notas</button>
+   <span id="noteInfo" class="muted"></span>
+   <button id="itemBtn" class="icon" type="button" aria-label="Inserir ou retirar item de checklist"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 9v6M9 12h6"/></svg></button>
+   <button id="noteMenuBtn" class="icon" type="button" aria-label="Opções da nota"><svg viewBox="0 0 24 24" class="fill"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
+  </header>
+  <button id="conflictBar" class="conflict" type="button" hidden>Esta nota tem duas versões · Resolver</button>
+  <div id="modeSwitch" class="segmented" hidden><button id="modeWrite" type="button">Escrever</button><button id="modeMark" type="button">Marcar itens</button></div>
+  <div id="editorWrap">
+   <textarea id="editor" aria-label="Texto da nota" placeholder="Escreva sua nota…" spellcheck="true"></textarea>
+   <div id="checkView" aria-label="Itens da nota" hidden></div>
+   <div id="emptyNote" class="muted">Escolha uma nota na lista ou crie uma nova.</div>
+  </div>
+  <footer class="notefoot"><span id="saveStatus"></span><span class="muted pinch">Pinça para ajustar a letra</span></footer>
+ </section>
+</div>
+
+<div id="panel" class="panel" hidden role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+ <header class="panelhead"><button id="panelClose" class="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button><h2 id="panelTitle"></h2></header>
+ <div id="panelBody"></div>
+</div>
+<div id="sheet" class="sheet" hidden><div id="sheetBody" class="sheetbody" role="menu"></div></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script type="module" src="app.js?v=30"></script>
+</body>
+</html>
