@@ -463,7 +463,7 @@ function renderChecklist() {
     if (!itemAt(t, start)) return el('div', {class: 'ck-text', text: line});
     const done = t[start] === '☑';
     const row = el('button', {type: 'button', role: 'checkbox', 'aria-checked': String(done), class: 'ck-row' + (done ? ' done' : '')},
-      el('span', {class: 'ck-box', 'aria-hidden': 'true', text: done ? '✓' : ''}), el('span', {text: line.slice(line[1] === ' ' ? 2 : 1)}));
+      el('span', {class: 'ck-box', 'aria-hidden': 'true', text: done ? '✓' : ''}), el('span', {class: 'ck-label', text: line.slice(line[1] === ' ' ? 2 : 1)}));
     row.addEventListener('click', () => {
       if (!itemAt(editor.value, start)) return;
       const m = editor.value[start] === '☑' ? '☐' : '☑';

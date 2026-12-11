@@ -68,9 +68,9 @@ body.light .group{border:1px solid var(--line)}
 #emptyNote{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
 .ck-text{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.55em}
 .ck-row{display:flex;align-items:flex-start;gap:12px;min-height:48px;cursor:pointer;touch-action:manipulation;width:100%;text-align:left;padding:0;border-radius:0}
-.ck-box{flex:none;width:26px;height:26px;margin-top:calc((1.55em - 26px) / 2 + 9px);border:1.5px solid var(--muted);border-radius:50%;display:grid;place-items:center;font-size:14px}
-.ck-row span{flex:1;min-width:0;padding-top:9px;white-space:pre-wrap;overflow-wrap:anywhere}
-.ck-row.done span{color:var(--muted);text-decoration:line-through}
+.ck-box{flex:none;box-sizing:border-box;width:26px;height:26px;min-width:26px;margin-top:calc((1.55em - 26px) / 2 + 9px);line-height:1;color:var(--fg);border:1.5px solid var(--muted);border-radius:50%;display:grid;place-items:center;font-size:14px}
+.ck-row .ck-label{flex:1;min-width:0;padding-top:9px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ck-row.done .ck-label{color:var(--muted);text-decoration:line-through}
 .ck-row.done .ck-box{background:var(--check);border-color:var(--checkline);color:#fff}
 .notefoot{display:flex;justify-content:space-between;gap:12px;padding:8px 16px;border-top:1px solid var(--line);font-size:13px}
 #saveStatus{display:flex;align-items:center;gap:6px}
