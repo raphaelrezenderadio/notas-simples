@@ -1,6 +1,6 @@
 // Notas Simples 3.0 — guarda só os arquivos do app (nunca notas) para abrir sem internet.
-const CACHE = 'notas-restrito-v30';
-const FILES = ['./', './index.html', './style.css?v=30', './app.js?v=30', './core.js?v=30', './manifest.webmanifest', './icon-192.png', './icon-512.png',
+const CACHE = 'notas-restrito-v31';
+const FILES = ['./', './index.html', './style.css?v=30', './app.js?v=30', './core.js?v=30', './manifest.webmanifest', './apple-touch-icon.png?v=31', './icon-192.png?v=31', './icon-512.png?v=31', './icon-maskable-512.png?v=31',
   './fontes/NotasSimplesSans-Regular.woff2', './fontes/NotasSimplesSans-Bold.woff2'];
 const assets = new Set(FILES.map(p => new URL(p, self.registration.scope).href));
 self.addEventListener('install', e => e.waitUntil((async () => {
